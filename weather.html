@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Weather | Weather Forecast{% endblock %}
+
+{% block content %}
+<main class="page-main">
+    <header class="page-header">
+        <h1>Weather Dashboard</h1>
+        <p class="tagline">Search for current conditions and 5-day forecasts</p>
+    </header>
+
+    <div class="container">
+        <section class="search-section" aria-label="City search">
+            <form id="search-form" class="search-form" autocomplete="off">
+                <div class="search-input-wrapper">
+                    <input
+                        type="text"
+                        id="city-input"
+                        placeholder="Search city (e.g. London, Tokyo, Usilampatti)"
+                        aria-label="City name"
+                        value="{{ request.args.get('city', '') }}"
+                        required
+                    >
+                    <button type="submit" id="search-btn" aria-label="Search weather">
+                        <span class="btn-text">Search</span>
+                        <span class="btn-loader hidden" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </form>
+            <div id="error-message" class="error-message hidden" role="alert"></div>
+            <p id="demo-notice" class="demo-notice hidden" role="status"></p>
+            <p id="api-hint" class="api-hint hidden">
+                <strong>Setup required:</strong> Get a free API key from
+                <a href="https://openweathermap.org/api" target="_blank" rel="noopener noreferrer">openweathermap.org</a>,
+                open <code>.env</code> in your project folder, set
+                <code>OPENWEATHER_API_KEY=your_real_key</code>, wait up to 2 hours for activation, then restart with <code>python app.py</code>.
+            </p>
+        </section>
+
+        <aside class="history-panel" aria-label="Recent searches">
+            <h2>Recent Searches</h2>
+            <ul id="history-list" class="history-list">
+                <li class="history-empty">No recent searches yet</li>
+            </ul>
+        </aside>
+
+        <section id="weather-results" class="weather-results hidden" aria-live="polite">
+            <article class="current-weather card">
+                <div class="current-header">
+                    <div>
+                        <h2 id="city-name">—</h2>
+                        <p id="country-name" class="country"></p>
+                    </div>
+                    <img id="weather-icon" src="" alt="" class="weather-icon-lg">
+                </div>
+                <p id="weather-description" class="weather-description">—</p>
+                <p class="temperature">
+                    <span id="temperature">—</span><span class="unit">&deg;C</span>
+                </p>
+                <p class="feels-like">Feels like <span id="feels-like">—</span>&deg;C</p>
+
+                <div class="stats-grid">
+                    <div class="stat">
+                        <span class="stat-label">Humidity</span>
+                        <span id="humidity" class="stat-value">—</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Wind</span>
+                        <span id="wind-speed" class="stat-value">—</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Pressure</span>
+                        <span id="pressure" class="stat-value">—</span>
+                    </div>
+                </div>
+            </article>
+
+            <section class="forecast-section">
+                <h2>5-Day Forecast</h2>
+                <div id="forecast-grid" class="forecast-grid"></div>
+            </section>
+        </section>
+
+        <section id="welcome-state" class="welcome-state">
+            <div class="welcome-icon" aria-hidden="true">&#127780;</div>
+            <h2>Search for a city</h2>
+            <p>Enter a city name above to view current conditions and a 5-day forecast.</p>
+        </section>
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}

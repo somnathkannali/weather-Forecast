@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}About | Weather Forecast{% endblock %}
+
+{% block content %}
+<main class="page-main page-narrow">
+    <header class="page-header">
+        <h1>About &amp; Contact</h1>
+        <p class="tagline">Project details and how to reach us</p>
+    </header>
+
+    <section class="content-card card">
+        <h2>Overview</h2>
+        <p>
+            The Weather Forecast Application helps users search for any city and view real-time
+            weather information along with multi-day forecasts. It integrates the OpenWeatherMap API
+            with a Python Flask backend and MySQL database for search history.
+        </p>
+    </section>
+
+    <section class="content-card card">
+        <h2>Problem &amp; Solution</h2>
+        <p>
+            People need accurate, location-specific weather to plan daily activities. This app
+            delivers personalized forecasts in a simple, responsive interface — temperature,
+            humidity, wind speed, conditions, and 5-day outlooks.
+        </p>
+    </section>
+
+    <section class="content-card card">
+        <h2>Technology Stack</h2>
+        <ul class="tech-list">
+            <li><strong>Frontend:</strong> HTML5, CSS3, JavaScript</li>
+            <li><strong>Backend:</strong> Python, Flask</li>
+            <li><strong>Database:</strong> MySQL</li>
+            <li><strong>API:</strong> OpenWeatherMap REST API</li>
+        </ul>
+    </section>
+
+    <section class="content-card card">
+        <h2>How It Works</h2>
+        <ol class="workflow-list">
+            <li>User opens the website and enters a city name</li>
+            <li>Frontend sends a request to the Flask backend</li>
+            <li>Backend calls the weather API and processes the response</li>
+            <li>Weather data is displayed on the Weather page</li>
+            <li>Search history is stored in MySQL (when configured)</li>
+        </ol>
+    </section>
+
+    <section class="content-card card">
+        <h2>Skills Demonstrated</h2>
+        <div class="tags">
+            <span class="tag">Full Stack Development</span>
+            <span class="tag">REST API Integration</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Responsive Design</span>
+            <span class="tag">CRUD Operations</span>
+        </div>
+    </section>
+
+    <section class="content-card card">
+        <h2>Contact Us</h2>
+        <p class="contact-intro">Questions or feedback? Send us a message below.</p>
+        <div class="contact-grid contact-grid--about">
+            <div>
+                <form id="contact-form" class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required placeholder="you@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required placeholder="Weather app feedback">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="4" required placeholder="Write your message here..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </form>
+                <p id="contact-success" class="success-message hidden" role="status">
+                    Thank you! Your message has been received. (Demo — not sent to a server.)
+                </p>
+            </div>
+            <aside class="contact-info">
+                <ul class="info-list">
+                    <li>
+                        <span class="info-label">Email</span>
+                        <span>support@weatherforecast.app</span>
+                    </li>
+                    <li>
+                        <span class="info-label">Location</span>
+                        <span>India</span>
+                    </li>
+                    <li>
+                        <span class="info-label">Response Time</span>
+                        <span>Within 24–48 hours</span>
+                    </li>
+                </ul>
+                <p><a href="{{ url_for('weather') }}">Go to Weather search &rarr;</a></p>
+            </aside>
+        </div>
+    </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/contact.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Weather Forecast{% endblock %}
+
+{% block content %}
+<main class="page-main">
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Plan Your Day with Accurate Weather</h1>
+            <p>Search any city worldwide for real-time conditions, humidity, wind speed, and a 5-day forecast — all in one place.</p>
+            <form class="hero-search" action="{{ url_for('weather') }}" method="get">
+                <input type="text" name="city" placeholder="Enter city name (e.g. Chennai, Paris)" aria-label="City name">
+                <button type="submit" class="btn-primary">Get Weather</button>
+            </form>
+            <div class="hero-actions">
+                <a href="{{ url_for('weather') }}" class="btn-secondary">Open Weather Dashboard</a>
+            </div>
+        </div>
+        <div class="hero-visual card" aria-hidden="true">
+            <div class="hero-weather-demo">
+                <span class="demo-icon">&#127780;</span>
+                <p class="demo-temp">28&deg;C</p>
+                <p class="demo-desc">Partly Cloudy</p>
+                <p class="demo-city">Your City Here</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <h2 class="section-title">What You Can Do</h2>
+        <div class="features-grid">
+            <article class="feature-card card">
+                <span class="feature-icon">&#128269;</span>
+                <h3>Search by City</h3>
+                <p>Find weather for any location using the city name.</p>
+            </article>
+            <article class="feature-card card">
+                <span class="feature-icon">&#127777;</span>
+                <h3>Live Conditions</h3>
+                <p>Temperature, humidity, wind speed, and weather type.</p>
+            </article>
+            <article class="feature-card card">
+                <span class="feature-icon">&#128197;</span>
+                <h3>5-Day Forecast</h3>
+                <p>Plan ahead with daily high and low temperatures.</p>
+            </article>
+            <article class="feature-card card">
+                <span class="feature-icon">&#128337;</span>
+                <h3>Search History</h3>
+                <p>Quickly revisit your recently searched cities.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="cta-section card">
+        <h2>Ready to check the weather?</h2>
+        <p>Go to the Weather page and search for your city now.</p>
+        <a href="{{ url_for('weather') }}" class="btn-primary">Start Searching</a>
+    </section>
+</main>
+{% endblock %}
